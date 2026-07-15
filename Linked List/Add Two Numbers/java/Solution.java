@@ -1,0 +1,26 @@
+class Solution
+{
+    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+        ListNode t=new ListNode(0);
+        ListNode d=t;
+        int carry=0;
+        while(l1!=null || l2!=null || carry!=0)
+        {
+            int s=carry;
+            if(l1!=null)
+            {
+                s=s+l1.val;
+                l1=l1.next;
+            }
+            if(l2!=null)
+            {
+                s=s+l2.val;
+                l2=l2.next;
+            }
+            d.next=new ListNode(s%10);
+            carry=s/10;
+            d=d.next;
+        }
+        return t.next;
+    }
+}
